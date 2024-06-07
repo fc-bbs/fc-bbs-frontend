@@ -238,6 +238,29 @@
 		        "navigationBarTitleText": "服务条款"
 		    }
 		    
+		},
+		{//猪猪卡
+			"path" : "pages/mine/vipCard/vipCard",
+			"style" : 
+			{
+				"navigationBarTitleText" : "",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path" : "pages/custom_router/custom_router",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
+		},
+		{
+			"path" : "pages/mine/vipCard/shop/shop",
+			"style" : 
+			{
+				"navigationBarTitleText" : "",
+				"navigationStyle": "custom"
+			}
 		}
 		
     ],

@@ -1,0 +1,61 @@
+.tab_bar_box {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-around;
+	width: 100vw;
+	height: 32rpx;
+}
+.tab_bar {
+	width: 90vw;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+}
+.tab_bar_text {
+	width: 228rpx;
+	height: 30rpx;
+	overflow-wrap: break-word;
+	color: rgba(122, 122, 122, 1);
+	font-size: 22rpx;
+	font-family: PingFang SC-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 30rpx;
+}
+.left_image_text {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	width: 264rpx;
+	height: 30rpx;
+	margin-top: 2rpx;
+}
+.right_image_text {
+	display: flex;
+	flex-direction: row;
+	width: 80rpx;
+	height: 30rpx;
+	overflow-wrap: break-word;
+	color: rgba(86, 86, 86, 1);
+	font-size: 22rpx;
+	font-family: PingFang SC-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 30rpx;
+	margin-top: 2rpx;
+}
+.filter_text {
+	width: 44rpx;
+	height: 30rpx;
+	overflow-wrap: break-word;
+	color: rgba(86, 86, 86, 1);
+	font-size: 22rpx;
+	font-family: PingFang SC-Regular;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 30rpx;
+	margin-top: 2rpx;
+}
