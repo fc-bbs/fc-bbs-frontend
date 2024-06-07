@@ -153,8 +153,13 @@
 								<view class="tools-textStyle">联系我们</view>
 							</view>
 						</view>
-					<!-- 	<view style="height: 100rpx;width: 100rpx;"@click="signout()">
+						<view style="height: 100rpx;width: 100rpx;"@click="goVipCard()">
 							<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
+								<image src="/static/img/icon/vipCard.png" style="height: 70rpx;width: 70rpx; " mode="aspectFit"></image>
+								<view class="tools-textStyle">猪猪卡</view>
+							</view>
+						</view>
+					<!-- 	<view style="height: 100rpx;width: 100rpx;"@click="signout()">
 								<image src="../../static/img/icon/addressbook.png" style="height: 70rpx;width: 70rpx; " mode="aspectFill"></image>
 								<view class="tools-textStyle">退出登录</view>
 							</view>
@@ -211,7 +216,6 @@
 		},
 		onLoad() {
 			this.findUserById();
-			
 		},
 		onShow(){
 			this.getUnreadMessageNumber();
@@ -230,6 +234,11 @@
 			contactUs(){
 				uni.navigateTo({
 					url:'/pages/mine/contact-us'
+				})
+			},
+			goVipCard() {
+				uni.navigateTo({
+					url:'/pages/mine/vipCard/vipCard'
 				})
 			},
 			goMySubscibe(){
