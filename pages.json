@@ -261,6 +261,21 @@
 				"navigationBarTitleText" : "",
 				"navigationStyle": "custom"
 			}
+		},
+		{
+			"path" : "pages/mine/vipCard/VipQrcode/VipQrcode",
+			"style" : 
+			{
+				"navigationBarTitleText" : "",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path" : "pages/mine/vipCard/storeScan/storeScan",
+			"style" : 
+			{
+				"navigationBarTitleText" : ""
+			}
 		}
 		
     ],

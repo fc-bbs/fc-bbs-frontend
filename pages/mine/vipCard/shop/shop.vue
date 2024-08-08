@@ -1,15 +1,26 @@
 <template>
-	<view>
+	<view class="page">
+		<u-navbar placeholder
+		 ref="navbar"
+		:safeAreaInsetTop="true"
+		>
+			<view slot="left" class="" @click="goBackCard()">
+				<u-icon name="arrow-left" size="20"></u-icon>
+			</view>
+			<view slot="center" class="nav-center">
+				详情
+			</view>
+		</u-navbar>
 		<view>
-			<u-swiper :list="shop.images" height="466rpx" radius="0" indicator></u-swiper>
+			<u-swiper :list="shop.images" height="466rpx" radius="0" indicator img-mode="aspectFit"></u-swiper>
 		</view>
 		<view class="text_area">
 			<text class="title_text">{{shop.name}}</text>
-			<view class="location_area">
-				<text class="location_text">{{shop.detailed_lotation}}</text>
+			<view class="location_area" @click="onMapLoad()">
+				<text class="location_text">{{shop.detailed_lotation[2]}}</text>
 				<view class="location_icon_text">
 					<u-icon name="map" size="40rpx" />
-					<text style="align-items: center;">{{shop.location}}</text>
+					<text style="align-items: center; font-size: 20rpx;">{{shop.location}}</text>
 				</view>
 			</view>
 			<view class="des_title">店家简介</view>
@@ -26,7 +37,7 @@
 			"describe": raw_data.describe,
 			"location": raw_data.location,
 			"images": raw_data.images.split(","),
-			"detailed_lotation": raw_data.detailed_lotation,
+			"detailed_lotation": raw_data.detailed_lotation.split(","),
 			
 		};
 		return shop;
@@ -42,7 +53,18 @@
 			this.shop = parse_shops(resp.data)
 		},
 		methods: {
-			
+			async onMapLoad() {
+				await wx.openLocation({
+					latitude: Number(this.shop.detailed_lotation[1]),
+					longitude: Number(this.shop.detailed_lotation[0]),
+					address: this.shop.detailed_lotation[2]
+				})
+			},
+			goBackCard() {
+				uni.navigateBack({
+					delta: 1
+				})
+			}
 		}
 	}
 </script>
@@ -112,5 +134,33 @@
 	font-style: normal;
 	text-transform: none;
 
+}
+.nav-center {
+	width: 108rpx;
+	height: 50rpx;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 800;
+	font-size: 36rpx;
+	color: #3D3D3D;
+	line-height: 50rpx;
+	text-align: left;
+	font-style: normal;
+	text-transform: none;
+	white-space: nowrap;
+}
+.back_button {
+	position: fixed;
+	top: 20rpx;
+	width: 20rpx;
+	height: 20rpx;
+	width: 20rpx;
+}
+.page {
+	/* background: linear-gradient( 230deg, rgba(255,229,229,0.3) 12%, rgba(194,252,254,0.3) 41%, rgba(194,252,254,0.036) 56%); */
+	background-image:url(https://njtechbbs-1319318112.cos.ap-nanjing.myqcloud.com/9ff23a5738ec45566db4ff187b0f1194.png);
+	background-size: 100% 100%;
+	padding: 0; 
+	border: 0;
+	margin: 0;
 }
 </style>

@@ -220,7 +220,8 @@
 		},
 		onReachBottom() {
 			// console.log("触底")
-			this.nextPage();
+			uni.$u.throttle(this.nextPage, 100)
+			// this.nextPage();
 		},
 		onPullDownRefresh () {
 		    this.refreshData()

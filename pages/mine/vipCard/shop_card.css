@@ -1,5 +1,6 @@
 .shops_list_box {
 	width: 100vw;
+	min-height: 100vh;
 }
 .shop_card_container {
 	padding-top: 28rpx;
@@ -13,6 +14,8 @@
 .shop_banner {
 	width: 332rpx;
 	height: 346rpx;
+	border-radius: 9rpx ;
+	overflow: hidden;
 	justify-self: center;
 }
 .shop_card {
@@ -72,7 +75,7 @@
 	justify-content: space-between;
 }
 .shop_text_a {
-	width: 206rpx;
+	width: 310rpx;
 	height: 40rpx;
 	font-family: PingFang SC, PingFang SC;
 	font-weight: 400;
@@ -84,7 +87,7 @@
 	text-transform: none;
 }
 .shop_text_b {
-	width: 208rpx;
+	width: 310rpx;
 	height: 34rpx;
 	font-family: PingFang SC, PingFang SC;
 	font-weight: 400;

@@ -38,9 +38,6 @@
 			<view class="shop_card_container">
 				<image class="shop_banner" :src="banner_url" />
 				<view class="shop_card" v-for="shop in shops" @click="goShop(shop.id)">
-<!-- 					<view class="shop_image">
-						<u-image height="332rpx" width="336rpx"></u-image>
-					</view> -->
 					<image class="shop_image" :src="shop.image"></image>
 						
 					<view class="location_box">
@@ -51,10 +48,15 @@
 					</view>
 					<view class="shop_card_text">
 						<text class="shop_text_a">{{ shop.name }}</text>
-						<text class="shop_text_b">人均消费：{{ shop.price }} ￥</text>
+						<text class="shop_text_b">福利：{{ shop.price }}</text>
 					</view>
 				</view>
 			</view>
+		</view>
+		<!-- 会员码按钮 -->
+		<view class="qr_buttom_area" @click="goQrcode()">
+			<u-icon size="48rpx" name="/static/img/icon/coloredQrcode.png"/>
+			<text style="left: 16rpx;" id="qrcode_text">会员码</text>
 		</view>
 	</view>
 </template>
@@ -79,7 +81,7 @@
 				location_string: "南京工业大学",
 				filter_keywords: ["全部"],
 				shops:[],
-				banner_url: "",
+				banner_url: "https://njtechbbs-1319318112.cos.ap-nanjing.myqcloud.com/%20%E5%95%86%E5%BA%97/banner.jpg",
 				show_popup: false,
 				keyword: ""
 			}
@@ -92,12 +94,15 @@
 			})
 		},
 		async onReachBottom() {
-			await this.request_and_update(5)
+			uni.$u.throttle(async () => {
+				await this.request_and_update(5)
+			}, 100)
+			// this.request_and_update(5)
 		},
 		methods: {
 			goBackMine() {
-				uni.switchTab({
-					url: "/pages/mine/mine"
+				uni.navigateBack({
+					delta: 1
 				})
 			},
 			closePopup() {
@@ -137,6 +142,11 @@
 					this.shops.push(ele)
 				})
 				console.log(this.shops)
+			},
+			goQrcode() {
+				uni.navigateTo({
+					url: "/pages/mine/vipCard/VipQrcode/VipQrcode"
+				})
 			}
 		}
 	}
@@ -165,6 +175,7 @@
 	padding-right: 6rpx;
 	// background: linear-gradient(to right, #aafff8, #f0b6dd);
 	background:linear-gradient(to right,#d8fcff,#e3f7ff,#f2f1ff,#fbedfd);
+	/* background-size: 100% 100%; */
 }
 .filter_content_text {
 	color: #666971;
@@ -193,8 +204,36 @@
 .page {
 	/* background: linear-gradient( 230deg, rgba(255,229,229,0.3) 12%, rgba(194,252,254,0.3) 41%, rgba(194,252,254,0.036) 56%); */
 	background-image:url(https://njtechbbs-1319318112.cos.ap-nanjing.myqcloud.com/9ff23a5738ec45566db4ff187b0f1194.png);
+	background-size: 100% 100%;
 	padding: 0; 
 	border: 0;
 	margin: 0;
+}
+/* 会有码 */
+.qr_buttom_area {
+	position: fixed;
+	left: 536rpx;
+	bottom: 154rpx;
+	background-color: whitesmoke;
+	width: 214rpx;
+	height: 88rpx;
+	border-radius: 228rpx  0rpx  0rpx  228rpx;
+	
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+#qrcode_text {
+	width: 84rpx;
+	height: 40rpx;
+	font-family: PingFang SC, PingFang SC;
+	font-weight: 800;
+	font-size: 28rpx;
+	color: #3D3D3D;
+	line-height: 40rpx;
+	text-align: left;
+	font-style: normal;
+	text-transform: none;
 }
 </style>

@@ -33,8 +33,9 @@ const store = new Vuex.Store({
 		// 加上vuex_前缀，是防止变量名冲突，也让人一目了然
 		// baseUrl: 'http://8.134.34.88:8080/api'
 		 // baseUrl: 'http://127.0.0.1:8080/api',
-		// baseUrl: 'http://localhost:8080/api'
-		 baseUrl: 'https://njtech.zongdago.com/api'
+		baseUrl: 'http://hyper-v-opensuse:8080/api'
+		 // baseUrl: 'https://njtech.zongdago.com/api'
+		 // baseUrl: 'https://nuaa.zongdago.com/api'
 	},
 	mutations: {
 		$uStore(state, payload) {

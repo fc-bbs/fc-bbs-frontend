@@ -176,6 +176,13 @@
 								<view class="tools-textStyle">设置</view>
 							</view>
 						</view>
+						<view style="height: 100rpx;width: 100rpx;" @click="goScan()" v-if="role == '2'">
+								<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
+									<image src="../../static/img/icon/scan.png" style="height: 70rpx;width: 70rpx; " mode="aspectFill"></image>
+									<view class="tools-textStyle">扫一扫</view>
+								</view>
+							</view>
+						</view>
 					</view>
 				
 				
@@ -282,6 +289,16 @@
 					}
 				})
 				
+			},
+			goScan() {
+				uni.scanCode({
+					success(data) {
+						let result = JSON.parse(data.result)
+						uni.navigateTo({
+							url: `/pages/mine/vipCard/storeScan/storeScan?uuid=${result.orderUuid}&qrcode=${result.qrcodeString}`
+						})
+					}
+				})
 			},
 			goMyWhiteboard(){
 				uni.navigateTo({
