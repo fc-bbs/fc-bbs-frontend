@@ -39,6 +39,15 @@
 								<view class="icon-textStyle mt-20">我的帖子</view>
 							</view>
 						</view>
+						<view class="iconPart" @click="goMyMessage()">
+							<view class="iconStyle relative">
+								<image src="../../static/img/icon/message.png" style="height: 70rpx;width: 70rpx;" mode="aspectFill"></image>
+								<view class="icon-textStyle mt-20">我的消息</view>
+								<view v-if="messageNumber>0">
+									<u-badge :absolute="true" type="error"  :is-dot="true" :offset="[1,3]" ></u-badge>
+								</view>
+							</view>
+						</view>
 						<view class="iconPart" @click="goMySubscibe()">
 							<view class="iconStyle" >
 								<image src="../../static/img/icon/focus.png" style="height: 70rpx;width: 70rpx; " mode="aspectFill"></image>
@@ -50,21 +59,6 @@
 								<image src="../../static/img/icon/collection.png" style="height: 70rpx;width: 70rpx; " mode="aspectFill"></image>
 								<view class="icon-textStyle mt-20">我的收藏</view>
 							</view>
-						</view>
-						<view class="iconPart" @click="goMessage()">
-							<view class="iconStyle relative">
-								
-								<image src="../../static/img/icon/message.png" style="height: 70rpx;width: 70rpx;" mode="aspectFill"></image>
-								
-								<view class="icon-textStyle mt-20">我的消息</view>
-								<view v-if="messageNumber>0">
-								<u-badge :absolute="true" type="error"  :is-dot="true" :offset="[1,3]" ></u-badge>
-								</view>
-								
-								
-								
-							</view>
-							
 						</view>
 						
 						<!-- <view class="" style="height: 100rpx;width: 100rpx;background-color: wheat;position: relative;"> -->
@@ -108,62 +102,12 @@
 								<view class="tools-textStyle">公众号</view>
 							</view>
 						</view>
-						
-					<!-- 	<view style="height: 100rpx;width: 100rpx;">
-							<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
-								<image src="../../static/img/icon/office.png" style="height: 70rpx;width: 70rpx; " mode="aspectFill"></image>
-								<view class="tools-textStyle">公文通</view>
-							</view>
-						</view> -->
-			<!-- 			<view style="height: 100rpx;width: 100rpx;">
-							<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
-								<image src="../../static/img/icon/schoolmap.png" style="height: 70rpx;width: 70rpx; " mode="aspectFill"></image>
-								<view class="tools-textStyle">校园地图</view>
-							</view>
-						</view> -->
-						
-				<!-- 		<view style="height: 100rpx;width: 100rpx;">
-							<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
-								<image src="../../static/img/icon/table.png" style="height: 70rpx;width: 70rpx; " mode="aspectFill"></image>
-								<view class="tools-textStyle">课表推送</view>
-							</view>
-						</view> -->
-					<!-- 	<view style="height: 100rpx;width: 100rpx;">
-							<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
-								<image src="../../static/img/icon/calender.png" style="height: 70rpx;width: 70rpx; " mode="aspectFill"></image>
-								<view class="tools-textStyle">考试查询</view>
-							</view>
-						</view -->
-						
-					<!-- 	<view style="height: 100rpx;width: 100rpx;">
-							<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
-								<image src="../../static/img/icon/train.png" style="height: 70rpx;width: 70rpx; " mode="aspectFill"></image>
-								<view class="tools-textStyle">培养方案</view>
-							</view>
-						</view> -->
-					<!-- 	<view style="height: 100rpx;width: 100rpx;"@click="signout()">
-							<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
-								<image src="../../static/img/icon/addressbook.png" style="height: 70rpx;width: 70rpx; " mode="aspectFill"></image>
-								<view class="tools-textStyle">下线</view>
-							</view>
-						</view> -->
 						<view style="height: 100rpx;width: 100rpx;"@click="contactUs()">
 							<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
 								<image src="../../static/img/icon/addressbook.png" style="height: 70rpx;width: 70rpx; " mode="aspectFill"></image>
 								<view class="tools-textStyle">联系我们</view>
 							</view>
 						</view>
-						<view style="height: 100rpx;width: 100rpx;"@click="goVipCard()">
-							<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
-								<image src="/static/img/icon/vipCard.png" style="height: 70rpx;width: 70rpx; " mode="aspectFit"></image>
-								<view class="tools-textStyle">猪猪卡</view>
-							</view>
-						</view>
-					<!-- 	<view style="height: 100rpx;width: 100rpx;"@click="signout()">
-								<image src="../../static/img/icon/addressbook.png" style="height: 70rpx;width: 70rpx; " mode="aspectFill"></image>
-								<view class="tools-textStyle">退出登录</view>
-							</view>
-						</view> -->
 						<view style="height: 100rpx;width: 100rpx;">
 							<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
 								<image src="../../static/img/icon/searchscore.png" style="height: 70rpx;width: 70rpx; " mode="aspectFill"></image>
@@ -176,16 +120,7 @@
 								<view class="tools-textStyle">设置</view>
 							</view>
 						</view>
-						<view style="height: 100rpx;width: 100rpx;" @click="goScan()" v-if="role == '2'">
-								<view style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
-									<image src="../../static/img/icon/scan.png" style="height: 70rpx;width: 70rpx; " mode="aspectFill"></image>
-									<view class="tools-textStyle">扫一扫</view>
-								</view>
-							</view>
-						</view>
 					</view>
-				
-				
 			</view>
 			
 			
@@ -198,8 +133,6 @@
 			</view> -->
 
 		</view>
-		
-	
 </template>
 
 <script>
@@ -223,6 +156,11 @@
 		},
 		onLoad() {
 			this.findUserById();
+		},
+		onTabItemTap(item) {
+			wx.vibrateShort({
+				type: 'light', // 可选值：light、medium、heavy（部分安卓机型可能无效）
+			});
 		},
 		onShow(){
 			this.getUnreadMessageNumber();
@@ -258,9 +196,9 @@
 					url:'/pages/mine/my-favorites'
 				})
 			},
-			goMessage(){
-				uni.switchTab({
-				  url: '/pages/message/message'
+			goMyMessage(){
+				uni.navigateTo({
+				  	url:'/pages/mine/my-message'
 				});
 				// this.$u.route('/pages/message/message')
 			},
@@ -344,7 +282,7 @@
 					
 					if(messageNumber>0){
 						uni.setTabBarBadge({
-							index: 1,
+							index: 3,
 							text: messageNumber.toString(),
 						});
 						that.messageNumber = messageNumber;

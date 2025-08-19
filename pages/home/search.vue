@@ -442,7 +442,7 @@
 		// height: 100%;
 		// 小程序导航栏
 		/* #ifdef MP-WEIXIN */
-		/deep/ .u-navbar {
+		::v-deep .u-navbar {
 
 			.u-navbar__content {
 				margin-right: 180rpx !important; // 胶囊按钮

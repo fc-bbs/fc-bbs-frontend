@@ -36,8 +36,6 @@
 				
 		</view>
 
-		</view>
-		
 	</view>
 </template>
 
@@ -151,7 +149,7 @@
 			
 			getUserAvatar() {
 				return this.comment.userAvatarUrl ? this.comment.userAvatarUrl :
-					'/static/img/header/pig.svg';
+					'/static/img/icon/pig.svg';
 			},
 			getTime(data){
 				return this.sumAge(data);
@@ -373,7 +371,7 @@
 		
 		// 小程序导航栏
 		/* #ifdef MP-WEIXIN */
-		/deep/ .u-navbar {
+		::v-deep .u-navbar {
 			.iconfont {
 				font-size: 48rpx;
 				color: $uni-color-green;

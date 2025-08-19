@@ -65,7 +65,6 @@
 	export default {
 		data() {
 			return {
-
 				mobile:'',
 				appInfo:'',
 				getloginPhone:'',
@@ -77,18 +76,22 @@
 		onLoad() {
 			var that = this;
 			uni.login({
-					provider: 'weixin',
-					success: res => {
-							console.log(res)
-							// this.login_code = res.code // 获得的code
-							this.$u.get('/user/getOpenidAndSessionKey',{
-								code:res.code
-								}).then(res1 => {
-								console.log(res1);
-								that.appInfo = res1.data;
-							})
-					}
-			
+				provider: 'weixin',
+				success: res => {
+					// console.log("uni.login成功");
+					// console.log("res: " + code);
+					let code = res.code; // 登录凭证（code）
+
+					this.$u.get('/user/getOpenidAndSessionKey', {code})
+					.then(res1 => {
+						console.log("获取用户信息成功");
+						console.log(res1);
+						that.appInfo = res1.data;
+					}).catch(err => {
+						console.log("获取用户信息失败");
+						console.log(err);
+					});
+				}
 			});
 			
 			this.$u.get("/systemSetting/findAppAvatarUrl").then(res=>{
@@ -135,13 +138,12 @@
 			},
 			// 提交登录
 			submit() {
-				
 				var that=this;
 				var queryParam = {
 					mobile:that.mobile,
 					oid:that.appInfo.openid,
 				};
-				this.$u.get('/user/doLogin',queryParam).then(res => {
+				this.$u.get('/user/doLogin', queryParam).then(res => {
 				    var tokenInfo = res.data;
 				    uni.setStorageSync('tokenName', tokenInfo.tokenName);
 				    uni.setStorageSync('tokenValue', tokenInfo.tokenValue);
@@ -155,29 +157,82 @@
 						url:'/pages/mine/setting'
 					})
 				})
-				
 			},
-			
 		
 			getPhoneNumber(e) {  // 在bindgetphonenumber回调中获取code动态令牌
 				var that = this;
-				if(e.detail.errMsg === 'getPhoneNumber:ok'){
-						this.getloginPhone = e.detail  // 解密手机号所需的信息
-						this.show = true
+
+				if(that.checkboxValue.length === 0) {
+     			   return that.showToast();
+    			}
+
+				if(e.detail.errMsg !== 'getPhoneNumber:ok') {
+        			uni.showToast({
+        			    title: '获取手机号失败',
+        			    icon: 'none'
+        			});
+        			return;
+    			}
+
+				try {
+					console.log(that.appInfo);
+        			// 验证appid和sessionKey是否存在
+        			if (!that.appInfo?.appid || !that.appInfo?.sessionKey) {
+            			console.error('缺少必要的认证数据:', that.appInfo);
+            			uni.showToast({
+                			title: '登录信息无效，请重试',
+                			icon: 'none'
+            			});
+            			return;
+        			}
+
+					console.log(that.appInfo.appid);
+					console.log(that.appInfo.sessionKey);
+
+					// encryptedData和iv必须存在
+					if (!e.detail.encryptedData || !e.detail.iv) {
+						throw new Error('加密数据无效');
 					}
-				let pc = new WXBizDataCrypt(that.appInfo.appid,that.appInfo.sessionKey) // 执行解密操作，参数是，小程序appid和上面获取到的session_key秘钥
-				let data = pc.decryptData(that.getloginPhone.encryptedData,that.getloginPhone.iv) // 这里面所需的参数就是上面获取到的了，照填就可以
-				that.mobile = data.phoneNumber;
-				if(that.checkboxValue.length == 0){
-					that.showToast();
-				}else{
-					// this.getPhoneNumber();
-					this.submit();
-				}
 				
+					// 解密手机号
+					const pc = new WXBizDataCrypt(that.appInfo.appid, that.appInfo.sessionKey);
+					const phoneData = pc.decryptData(
+						e.detail.encryptedData,
+						e.detail.iv
+					);
 				
+					// 验证解密后的数据
+					if (!phoneData?.phoneNumber) {
+						throw new Error('手机号解密失败');
+					}
 				
-				
+					// 设置手机号并继续登录流程
+					that.mobile = phoneData.phoneNumber;
+					that.submit();
+
+    			} catch (error) {
+					console.error('手机号解密失败:', error);
+					uni.showToast({
+						title: '登录失败，请重试',
+						icon: 'none'
+					});
+    			}
+
+			// if(e.detail.errMsg === 'getPhoneNumber:ok'){
+			// 		this.getloginPhone = e.detail  // 解密手机号所需的信息
+			// 		this.show = true
+			// 	}
+			// let pc = new WXBizDataCrypt(that.appInfo.appid,that.appInfo.sessionKey) // 执行解密操作，参数是，小程序appid和上面获取到的session_key秘钥
+			// let data = pc.decryptData(that.getloginPhone.encryptedData,that.getloginPhone.iv) // 这里面所需的参数就是上面获取到的了，照填就可以
+			// that.mobile = data.phoneNumber;
+			// console.log(123123123);
+			// if(that.checkboxValue.length == 0){
+			// 	that.showToast();
+			// }else{
+			// 	// this.getPhoneNumber();
+			// 	console.log(123);
+			// 	this.submit();
+			// }
 			},
 		}
 	}

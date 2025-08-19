@@ -170,12 +170,12 @@
 			
 			getSubscribeAvatar(subscriber) {
 				return subscriber.subscribeAvatarUrl ? subscriber.subscribeAvatarUrl :
-					'/static/img/header/pig.svg';
+					'/static/img/icon/pig.svg';
 			},
 			
 			getFansAvatar(fan) {
 				return fan.fansAvatarUrl ? fan.fansAvatarUrl :
-					'/static/img/header/pig.svg';
+					'/static/img/icon/pig.svg';
 			},
 			
 			findAllSubscribe(){

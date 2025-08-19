@@ -1,6 +1,6 @@
 {
-    "name" : "share-bbs",
-    "appid" : "__UNI__00F1D02",
+    "name" : "share-bbs-fc",
+    "appid" : "__UNI__02BC00E",
     "description" : "",
     "versionName" : "1.0.0",
     "versionCode" : "100",
@@ -57,10 +57,17 @@
     "quickapp" : {},
     /* 小程序特有相关 */
     "mp-weixin" : {
-        "appid" : "wxdffffc98589a3a0b",
+        "appid" : "wx0101a05272df5bee",
         "setting" : {
             "urlCheck" : false,
-            "minified" : true
+            "minified" : true,
+            "es6" : true,
+            "postcss" : true
+        },
+        "permission" : {
+            "scope.userLocation" : {
+                "desc" : "您的位置信息将用于地图定位"
+            }
         },
         "usingComponents" : true,
         "lazyCodeLoading" : "requiredComponents"

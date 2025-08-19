@@ -58,6 +58,9 @@
 					<view class="text-tip mr-20" style="font-size: 30rpx;">
 						{{userSettingObj.userCollage}}
 					</view>
+					<view class="flex justify-end mr-20 revise-text" @click="showInputDialog('userCollage')">
+						修改
+					</view>
 				</view>
 				<view class="grade-part">
 					<view class="flex flex-col" style="gap: 20rpx;">
@@ -215,7 +218,11 @@
 						value:'24',
 				        fontSize: '20'
 				    },
-				    
+				    {
+				        name: '25级',
+						value:'25',
+				        fontSize: '20'
+				    },
 				],
 				title:'选择年级',
 			}
@@ -310,6 +317,7 @@
 				    signature: that.userSettingObj.signature,
 					grade:that.userSettingObj.grade,
 					school:that.userSettingObj.school,
+					userCollage:that.userSettingObj.userCollage,
 					sex:that.userSettingObj.sex
 				}).then(res => {
 					uni.showToast({
@@ -371,6 +379,11 @@
 						placeholderText = '请输入学院名称';
 						currentValue = that.userSettingObj.school;
 						break;
+					case 'userCollage':
+						title = '修改学校';
+						placeholderText = '请输入学校名称';
+						currentValue = that.userSettingObj.userCollage;
+						break;
 					// 可以根据需要添加其他字段的处理逻辑
 				}
 		
@@ -395,6 +408,9 @@
 								case 'school':
 									that.userSettingObj.school = res.content;
 									that.school=res.content
+									break;
+								case 'userCollage':
+									that.userSettingObj.userCollage = res.content;
 									break;
 								// 可以根据需要添加其他字段的更新逻辑
 							}
@@ -476,7 +492,7 @@
 </script>
 
 <style lang="scss" scoped>
-	/deep/.u-action-sheet__item-wrap {
+	::v-deep.u-action-sheet__item-wrap {
 			overflow: auto;
 			max-height: 80vh;
 		}

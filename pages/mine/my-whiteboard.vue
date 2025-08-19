@@ -272,7 +272,7 @@
 						// console.log(2)
 						if(that.postMessageList[i].postImageUrl.length==0){
 							that.haveImgFlag=false;
-							// console.log("无图片")
+							console.log("无图片")
 							continue;
 						}else{
 							that.haveImgFlag=true;

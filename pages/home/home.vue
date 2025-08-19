@@ -161,13 +161,6 @@
 					{
 						name: "热门"
 					},
-					{
-						name: "服务"
-					},
-					{
-						name: "活动"
-					},
-					
 				],
 				// 列表数据
 				// swiperIndex: 0,
@@ -199,7 +192,12 @@
 				_this.top = _this.modile.safeArea.top;
 				_this.left = _this.modile.safeArea.left;
 				_this.diameter = _this.modile.screenHeight / 15;
-			},
+		},
+		onTabItemTap(item) {
+			wx.vibrateShort({
+				type: 'light', // 可选值：light、medium、heavy（部分安卓机型可能无效）
+			});
+		},
 		onLoad() {
 			this.checkIsLogin();
 			this.refreshData();
@@ -299,12 +297,12 @@
 						// console.log(2)
 						if(that.postMessageList[i].postImageUrl==null){
 							that.haveImgFlag=false;
-							// console.log("无图片")
+							console.log("无图片")
 							continue;
 						}
 						if(that.postMessageList[i].postImageUrl.length==0){
 							that.haveImgFlag=false;
-							// console.log("无图片")
+							console.log("无图片")
 							continue;
 						}else{
 							that.haveImgFlag=true;
@@ -634,7 +632,7 @@
 					var number = res.data;
 					if(number>0){
 						uni.setTabBarBadge({
-							index: 1,
+							index: 3,
 							text: number.toString(),
 						});
 					}else{
@@ -744,7 +742,7 @@
 		// height: 100%;
 		// 小程序导航栏
 		/* #ifdef MP-WEIXIN */
-		/deep/ .u-navbar {
+		::v-deep .u-navbar {
 			.iconfont {
 				font-size: 48rpx;
 				color: $uni-color-green;

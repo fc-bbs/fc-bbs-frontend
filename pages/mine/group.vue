@@ -92,7 +92,7 @@
 </script>
 
 <style lang="scss" scoped>
-	/deep/.u-action-sheet__item-wrap {
+	::v-deep.u-action-sheet__item-wrap {
 			overflow: auto;
 			max-height: 80vh;
 		}

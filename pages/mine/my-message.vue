@@ -1,5 +1,4 @@
 <template>
-	
 	<view class="message">
 		<!-- 小程序导航栏 -->
 		<!-- #ifdef MP-WEIXIN -->
@@ -271,7 +270,7 @@
 			},
 			getUserAvatar(userAvatarUrl) {
 				return userAvatarUrl ? userAvatarUrl :
-					'/static/img/header/pig.svg';
+					'/static/img/icon/pig.svg';
 			},
 			goToDetail(message){
 				//0他人回复你的帖子

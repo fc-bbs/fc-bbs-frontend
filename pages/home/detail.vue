@@ -546,8 +546,7 @@
 			},
 			
 			getUserAvatar() {
-				return this.postMessage.userAvatarUrl ? this.postMessage.userAvatarUrl :
-					'/static/img/header/pig.svg';
+				return this.postMessage.userAvatarUrl ? this.postMessage.userAvatarUrl : '/static/img/icon/pig.svg';
 			},
 			getTime(data){
 				return this.sumAge(data);
@@ -823,7 +822,7 @@
 		// flex-direction: column;
 		// height: calc(100vh - var(--window-top) - var(--window-bottom)); // 视高 - 内容区顶部 - 内容区底部
 		// width: 100%;
-		background-image:url(https://njtechbbs-1323464555.cos.ap-nanjing.myqcloud.com/test%2Fhome-background.jpg);
+		background-image:url(https://njtechbbs-1319318112.cos.ap-nanjing.myqcloud.com/9ff23a5738ec45566db4ff187b0f1194.png);
 		background-size: 100% 100%;
 		
 		display: flex;
@@ -837,7 +836,7 @@
 		
 		// 小程序导航栏
 		/* #ifdef MP-WEIXIN */
-		/deep/ .u-navbar {
+		::v-deep .u-navbar {
 			.iconfont {
 				font-size: 48rpx;
 				color: $uni-color-green;
@@ -999,12 +998,12 @@
 	    // background-color: #a09ea1;
 	    height: 40%;
 	    letter-spacing: 1rpx;
-	    font-weight: 500;
+	    font-weight: 200;
 	    overflow: hidden; /* 隐藏超出容器的内容 */
 	    white-space: nowrap; /* 不换行 */
 	    text-overflow: ellipsis; /* 显示省略号 */
 		font-size: 28rpx;
-		font-weight: bold;
+		font-weight: 400;
 	  }
 	.comment-replay{
 		margin-top: 20rpx;
@@ -1015,8 +1014,8 @@
 		width: 80%;
 	}
 	.comment-text{
-		font-size: 28rpx;
-		font-weight: 340;
+		font-size: 32rpx;
+		font-weight: 500;
 		color: #000000;
 		white-space: pre-line;
 		text-align: justify; 

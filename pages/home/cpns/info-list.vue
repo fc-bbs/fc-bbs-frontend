@@ -4,11 +4,11 @@
 	<!-- 头像栏 -->
 		<view class="top-part flex flex-row justify-between items-center" style="border-radius: 20rpx;">
 			<!-- 头像 -->
-			<view class="mt-20  ml-20 flex flex-row justify-center items-center">
+			<view class="mt-20  ml-30 flex flex-row justify-center items-center">
 				<image class="img-header mr-10" :src="getUserAvatar()" mode="aspectFill" lazy-load @click.stop="goSomeoneDetail()"
 					></image>
 				<view class="">
-					<view class="ml-10 user-nick-name mt-10">
+					<view class="ml-10 user-nick-name">
 						{{postMessage.userNickName}}
 					</view>
 					
@@ -62,12 +62,12 @@
 					:key="imageIndex" 
 					:style="{ width: calculateImageSubPartWidth(imageUrls.length)}">
 						<!-- 使用 u-image 组件展示每个图片链接 -->
-						<view class="" style="margin-bottom: 7rpx;" v-if="imageCount==1">
+						<view class="" style="margin-bottom: 7rpx; display: flex; margin-left: 5rpx; margin-right: auto;" v-if="imageCount==1">
 							<u-image
 								class="postImage"
 								:lazy-load="true"
-								width="650rpx"
-								height="650rpx"
+								width="350rpx"
+								height="220rpx"
 								:src="imageUrl"
 								:key="imageIndex"
 								radius="6"
@@ -77,8 +77,8 @@
 							<u-image
 								class="postImage"
 								:lazy-load="true"
-								width="320rpx"
-								height="320rpx"
+								width="310rpx"
+								height="230rpx"
 								:src="imageUrl"
 								:key="imageIndex"
 								radius="5"
@@ -92,7 +92,7 @@
 								height="210rpx"
 								:src="imageUrl"
 								:key="imageIndex"
-								radius="2"
+								radius="4"
 							></u-image>
 						</view>
 							
@@ -118,7 +118,7 @@
 			<!-- </view> -->
 			<view class="flex flex-row justify-start items-center" style="width: 30%;">
 				<view class="category-name ml-30">
-					<text class="">{{postMessage.subCategoryName}}</text>
+					<text>#{{postMessage.subCategoryName}}</text>
 				</view>
 			</view>
 			<view class="flex flex-row justify-end items-center mr-20" style="width: 70%;">
@@ -180,8 +180,8 @@
 				</view>
 			</view>
 		</view>
-		<view class="comment-number mb-20" v-if="item.commentNumber>0">
-			共{{item.commentNumber}}条评论
+		<view class="comment-number mb-20 mt-10" v-if="item.commentNumber>0">
+			共 {{item.commentNumber}} 条评论
 		</view>
 		<view class="comment-number mb-20" v-if="item.commentNumber==0">
 			暂无评论
@@ -217,15 +217,15 @@
 				postMessage: null,
 				imageUrls:[],
 				svgCode: `<svg id="图层_1" data-name="图层 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 20 15"><defs><style>.cls-1{fill-rule:evenodd;fill:url(#未命名的渐变_11);}</style><linearGradient id="未命名的渐变_11" x1="2.91" y1="7.69" x2="17.35" y2="7.69" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a9f9ff"/><stop offset="0.84" stop-color="#ffd7f9"/></linearGradient></defs><path id="路径_86" data-name="路径 86" class="cls-1" d="M16.68,2.7a4.5,4.5,0,0,0-6-.33l-.21.16-.21-.16a4.52,4.52,0,0,0-6,.33,4.34,4.34,0,0,0-.19,6C5.1,9.89,6.35,11.19,7.49,12.2A14.87,14.87,0,0,0,9.1,13.46a2,2,0,0,0,2.71,0,13.15,13.15,0,0,0,1.61-1.26,47.21,47.21,0,0,0,3.46-3.47A4.34,4.34,0,0,0,16.68,2.7Z"/></svg>`
-
 			}
 		},
 		created() {
 		    // 在这里初始化数据
-		    this.postMessage = this.item;
-		 //    if (this.item) {
-		 //        this.imageUrls = this.getImage(this.item).split(',');
-		 //    }
+		    console.log(this.item);
+			this.postMessage = this.item;
+		    if (this.item) {
+		         this.imageUrls = this.getImage(this.item).split(',');
+		    }
 			// console.log("imageUrls")
 			// console.log(this.imageUrls);
 		},
@@ -281,12 +281,10 @@
 			},
 			//获取头像
 			getUserAvatar() {
-				return this.postMessage.userAvatarUrl ? this.postMessage.userAvatarUrl :
-					'/static/img/header/pig.svg';
+				return this.postMessage.userAvatarUrl ? this.postMessage.userAvatarUrl : '/static/img/icon/pig.svg';
 			},
 			getcommentUserAvatar(){
-				return this.postMessage.userAvatarUrl ? this.postMessage.userAvatarUrl :
-					'/static/img/header/pig.svg';
+				return this.postMessage.userAvatarUrl ? this.postMessage.userAvatarUrl : '/static/img/icon/pig.svg';
 			},
 			//获取点赞、回复图标 1.31
 			getCommentSvg(){
@@ -477,7 +475,7 @@
 	  box-shadow:#e8e8e8 6rpx 6rpx 10px;
 	  margin-left: 30rpx;
 	  margin-right: 30rpx;
-	  border-radius: 20rpx;
+	  border-radius: 30rpx;
 	}
 	
 	/* 定义 fadeInLeft 动画效果，根据需要调整 keyframes 中的属性 */
@@ -493,12 +491,20 @@
 	}
 
 	.img-header {
-		width: 80rpx;
-		height: 80rpx;
-		border-radius: 100%;
-		// margin-left: 10rpx;
-		// margin-top: 10rpx;
+		// width: 80rpx;
+		// height: 80rpx;
+		// border-radius: 100%;
+		// // margin-left: 10rpx;
+		// // margin-top: 10rpx;
+     	width: 70rpx;
+  		height: 70rpx;
+ 		border-radius: 50%;
+ 		border: 12rpx solid #ffffff;
+ 		margin-top: -38rpx; // 微微向上突出
+ 	 	z-index: 10;
+ 	 	position: relative;		
 	}
+
 	.thumbAndCommentSvg{
 		width: 45rpx;
 		height: 45rpx;
@@ -595,6 +601,9 @@
 		padding: 20rpx;
 		flex-wrap: wrap;
 		align-items: center; /* 垂直居中 */
+		margin-top: -15rpx;
+		margin-bottom: -15rpx;
+		scale: 0.95; /* 缩小整体大小 */
 	}
 	
 	.imageSubPart {
@@ -605,6 +614,7 @@
 		justify-content: center;
 		align-items: center;
 		display: flex;
+		margin-top: -15rpx;
 	}
 	.firstComment{
 		width: 95%;
@@ -622,6 +632,7 @@
 	.top-part{
 		// background-color: #19be6b;
 		width: 100%;
+		// padding-top: 30rpx;
 	}
 	.thumbAndComment{
 		position: relative;
@@ -630,9 +641,10 @@
 		width: 100%;
 	}
 	.user-nick-name{
-		color: #151615;
-		font-size: 30rpx;
-		font-weight: 500;
+		color: #000000d5;
+		font-size: 16px;
+		font-weight: 50	0;
+		margin-top: -25rpx;
 	}
 	
 	.category-name{
@@ -649,20 +661,21 @@
 			margin-bottom: 20rpx;
 			// padding-left: 30rpx;
 			// padding-right: 28rpx;
-			font-size: 30rpx;
-			margin-top: 20rpx;
+			font-size: 14px;
+			font-weight: 400;
+			margin-top: 5rpx;
 			color: #2b2b2b;
 			.postTextContentPart{
-				
-				line-height: 1.8;
+				line-height: 1.6;
 				white-space: pre-line;  /* 允许文本换行 */
 				word-wrap: break-word; /* 换行时自动在单词内断开 */
 				// background-color: red;
 				padding-left: 20rpx;
+				margin-left: 30rpx;
+				margin-right: 30rpx;
 				padding-right: 20rpx;
 				text-align: justify; 
-				
-				 overflow: hidden;
+				overflow: hidden;
 				-webkit-line-clamp: 6;
 				text-overflow: ellipsis;
 				display: -webkit-box;

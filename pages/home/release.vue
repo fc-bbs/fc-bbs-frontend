@@ -784,7 +784,7 @@
 </script>
 
 <style lang="scss" scoped>
-	/deep/.u-action-sheet__item-wrap {
+	::v-deep.u-action-sheet__item-wrap {
 			overflow: auto;
 			max-height: 80vh;
 		}
@@ -926,7 +926,7 @@
 	
 	.release {
 		// padding: 36rpx;
-		background-image:url(https://njtechbbs-1323464555.cos.ap-nanjing.myqcloud.com/test%2Fhome-background.jpg);
+		background-image:url(https://njtechbbs-1319318112.cos.ap-nanjing.myqcloud.com/9ff23a5738ec45566db4ff187b0f1194.png);
 		background-size: 100% 100%;
 		// margin-bottom: 20rpx;
 		.nav-center{
