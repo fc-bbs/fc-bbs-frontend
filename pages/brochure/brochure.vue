@@ -8,7 +8,7 @@
 	export default {
 		data() {
 			return {
-				webUrl: 'https://refer.wzbcfcsq.cn/guide'
+				webUrl: 'https://refer.qunlikj.cn'
 			};
 		},
 		onTabItemTap(item) {

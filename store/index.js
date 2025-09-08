@@ -34,7 +34,7 @@ const store = new Vuex.Store({
     // baseUrl: 'http://192.168.11.2:8080/api'
     // baseUrl: 'https://njtech.zongdago.com/api'
     // baseUrl: 'https://nuaa.zongdago.com/api'
-    baseUrl: "https://mp.wzbcfcsq.cn/api",
+    baseUrl: "https://mp.qunlikj.cn/api",
   },
   mutations: {
     $uStore(state, payload) {

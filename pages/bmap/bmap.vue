@@ -131,7 +131,7 @@
     </view>
 
     <!-- 反馈弹窗 -->
-    <view class="qrcode-popup" :class="{ show: showQrCode }" @tap="hideQrCode">
+    <view class="qrcode-popup" :class="{ show: _showQrCode }" @tap="hideQrCode">
       <view class="qrcode-content feedback-content" @tap.stop="stopPropagation">
         <view class="popup-header">
           <text class="popup-title">反馈方式</text>
@@ -263,7 +263,7 @@ export default {
       showBusList: false,
       mapError: false,
       mapErrorMsg: '',
-      showQrCode: false,
+      _showQrCode: false,
       showWebView: false,
       webViewUrl: '',
       webViewTitle: '反馈',
@@ -488,10 +488,10 @@ export default {
       }, 1000)
     },
     showQrCode() {
-      this.showQrCode = true
+      this._showQrCode = true
     },
     hideQrCode() {
-      this.showQrCode = false
+      this._showQrCode = false
     },
     showWebView() {
       this.showWebView = true

@@ -1,6 +1,6 @@
 export default {
   // api请求前端
-  request: "https://mp.wzbcfcsq.cn/api",
+  request: "https://mp.qunlikj.cn/api",
   // websocket地址
   socket: "https://xxx.xxx.com/wss",
   // 文件上传
